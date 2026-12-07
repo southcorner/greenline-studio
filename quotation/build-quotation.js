@@ -4,7 +4,7 @@
    Copy comes from the same files as the website (content.json, src/data/services.js, seo.json),
    so the quotation stays in step with the site.
 
-   Usage:  node quotation/build-quotation.js [--client "Brand name"] [--ref GL-Q-0001]
+   Usage:  node quotation/build-quotation.js [--client "Brand name"] [--ref GL-0001]
                                              [--date 2026-12-07] [--out path/to/file.pdf]
 
    Needs Playwright with Chromium (npm i -D playwright). It is not a dependency of the site build. */
@@ -23,9 +23,9 @@ const args = process.argv.slice(2);
 const opt = name => { const i = args.indexOf('--' + name); return i > -1 ? args[i + 1] : undefined; };
 const isoDate = opt('date') || new Date().toISOString().slice(0, 10);
 const client = (opt('client') || '').trim();
-const ref = opt('ref') || 'GL-Q-' + isoDate.replace(/-/g, '');
+const ref = opt('ref') || 'GL-' + isoDate.replace(/-/g, '');
 const slug = client.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const outFile = path.resolve(opt('out') || path.join(HERE, 'Greenline-Quotation' + (slug ? '-' + slug : '') + '.pdf'));
+const outFile = path.resolve(opt('out') || path.join(HERE, 'Greenline-About-Us' + (slug ? '-' + slug : '') + '.pdf'));
 const dateLong = new Date(isoDate + 'T00:00:00Z')
   .toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
@@ -76,7 +76,7 @@ function page(n, tone, body, cls) {
   return `<section class="page ${tone}${cls ? ' ' + cls : ''}">
   <header class="bar">
     <span class="logo"><i></i>greenline</span>
-    <span class="bar-r">Quotation&ensp;${esc(ref)}</span>
+    <span class="bar-r">About us</span>
     <div class="prog"><i style="width:${(n / PAGES * 100).toFixed(2)}%"></i></div>
   </header>
   <div class="body">${body}</div>
@@ -87,7 +87,7 @@ function page(n, tone, body, cls) {
 /* ── 01 cover ────────────────────────────────────────────────────────────── */
 const cover = page(1, 'dark', `
     <div class="stack cover-top">
-      <p class="eye">Quotation&ensp;·&ensp;Scope of services</p>
+      <p class="eye">About us&ensp;·&ensp;Scope of services</p>
       <h1>${esc(H.hero_h1_before)}<span class="u">${esc(H.hero_h1_highlight)}</span></h1>
       <p class="lede big">${esc(H.hero_sub)}</p>
     </div>
@@ -97,7 +97,7 @@ const cover = page(1, 'dark', `
         <div class="ptile">${logo(p.id, p.name)}<div><b>${esc(p.name)}</b><span>${esc(p.line)}</span></div></div>`).join('')}
       </div>
       <dl class="meta">
-        <div><dt>Quotation no.</dt><dd>${esc(ref)}</dd></div>
+        <div><dt>Reference</dt><dd>${esc(ref)}</dd></div>
         <div><dt>Date</dt><dd>${esc(dateLong)}</dd></div>
         ${client
           ? `<div><dt>Prepared for</dt><dd>${esc(client)}</dd></div>`
@@ -382,7 +382,7 @@ const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>${esc(site.short_name)} quotation ${esc(ref)}${client ? ' — ' + esc(client) : ''}</title>
+<title>${esc(site.short_name)} — About us${client ? ' — ' + esc(client) : ''}</title>
 <style>${css}</style>
 </head>
 <body>
